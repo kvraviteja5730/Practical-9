@@ -1,11 +1,11 @@
 import json
 
 def lambda_handler(event, context):
-    print("Lambda 2 received:", event)
+    print("Lambda 1 received:", event)
     
-    final_result = {
-        "final_message": "Processed by Lambda 2",
-        "final_value": event["value"] * 2
+    result = {
+        "message": "Hello from Lambda 1",
+        "value": event.get("value", 0) + 10
     }
     
-    return final_result
+    return result
